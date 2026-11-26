@@ -239,6 +239,13 @@ class EmptyStateWidget extends StatelessWidget {
                   width: 200,
                   height: 200,
                   fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) => Icon(
+                    Icons.inbox_outlined,
+                    size: iconSize,
+                    color: theme.colorScheme.onSurfaceVariant.withValues(
+                      alpha: 0.5,
+                    ),
+                  ),
                 ),
               ).animate().fadeIn(duration: 500.ms),
             const SizedBox(height: 24),

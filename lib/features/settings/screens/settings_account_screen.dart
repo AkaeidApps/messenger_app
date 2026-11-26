@@ -51,7 +51,7 @@ class SettingsAccountScreen extends GetView<ProfileController> {
             theme: theme,
           ),
           _buildSettingsTile(
-            icon: IconData(0xe3b1, fontFamily: 'MaterialIcons'),
+            icon: Icons.security_outlined,
             title: 'Two-Factor Authentication',
             subtitle: 'Add an extra layer of security',
             trailing: Switch(value: false, onChanged: (value) {}),

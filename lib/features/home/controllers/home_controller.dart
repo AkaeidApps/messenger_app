@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:vibe_chat/core/constants/route_names.dart';
@@ -8,26 +9,26 @@ class HomeController extends GetxController {
   static const List<NavigationItem> navigationItems = [
     NavigationItem(
       label: 'Chats',
-      icon: 'assets/icons/chat_outline.svg',
-      activeIcon: 'assets/icons/chat_filled.svg',
+      icon: Icons.chat_bubble_outline_rounded,
+      activeIcon: Icons.chat_bubble_rounded,
       route: RouteNames.chats,
     ),
     NavigationItem(
       label: 'Contacts',
-      icon: 'assets/icons/contacts_outline.svg',
-      activeIcon: 'assets/icons/contacts_filled.svg',
+      icon: Icons.people_outline_rounded,
+      activeIcon: Icons.people_rounded,
       route: RouteNames.contacts,
     ),
     NavigationItem(
       label: 'Calls',
-      icon: 'assets/icons/calls_outline.svg',
-      activeIcon: 'assets/icons/calls_filled.svg',
+      icon: Icons.phone_outlined,
+      activeIcon: Icons.phone,
       route: RouteNames.calls,
     ),
     NavigationItem(
       label: 'Profile',
-      icon: 'assets/icons/profile_outline.svg',
-      activeIcon: 'assets/icons/profile_filled.svg',
+      icon: Icons.person_outline_rounded,
+      activeIcon: Icons.person_rounded,
       route: RouteNames.profile,
     ),
   ];
@@ -42,8 +43,8 @@ class HomeController extends GetxController {
 
 class NavigationItem {
   final String label;
-  final String icon;
-  final String activeIcon;
+  final IconData icon;
+  final IconData activeIcon;
   final String route;
 
   const NavigationItem({
