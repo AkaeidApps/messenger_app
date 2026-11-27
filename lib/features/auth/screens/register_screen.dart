@@ -27,27 +27,26 @@ class RegisterScreen extends GetView<AuthController> {
               // Back button
               Align(
                 alignment: Alignment.centerLeft,
-                child:
-                    IconButtonWidget(
-                          icon: Icons.arrow_back_ios_new,
-                          onPressed: () => Get.back(),
-                          size: 24,
-                        )
-                        .animate()
-                        .fadeIn(duration: 300.ms)
-                        .slideX(begin: -0.2, end: 0),
+                child: IconButtonWidget(
+                  icon: Icons.arrow_back_ios_new,
+                  onPressed: () => Get.back(),
+                  size: 24,
+                )
+                    .animate()
+                    .fadeIn(duration: 300.ms)
+                    .slideX(begin: -0.2, end: 0),
               ),
 
               const SizedBox(height: 10),
 
               // Title
               Text(
-                    'Create Account',
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: theme.colorScheme.onSurface,
-                    ),
-                  )
+                'Create Account',
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: theme.colorScheme.onSurface,
+                ),
+              )
                   .animate()
                   .fadeIn(delay: 100.ms, duration: 400.ms)
                   .slideY(begin: 0.3, end: 0),
@@ -56,11 +55,11 @@ class RegisterScreen extends GetView<AuthController> {
 
               // Subtitle
               Text(
-                    'Join VibeChat and start messaging',
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  )
+                'Join VibeChat and start messaging',
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              )
                   .animate()
                   .fadeIn(delay: 200.ms, duration: 400.ms)
                   .slideY(begin: 0.3, end: 0),
@@ -68,123 +67,85 @@ class RegisterScreen extends GetView<AuthController> {
               const SizedBox(height: 32),
 
               // Full name field
-              Obx(
-                () =>
-                    PrimaryTextField(
-                          label: 'Full Name',
-                          hint: 'John Doe',
-                          controller: TextEditingController(
-                            text: controller.fullNameController.value,
-                          ),
-                          textInputAction: TextInputAction.next,
-                          prefixIcon: Icons.person_outline,
-                          validator: ValidationUtils.validateName,
-                          onChanged: (value) =>
-                              controller.fullNameController.value = value,
-                        )
-                        .animate()
-                        .fadeIn(delay: 300.ms, duration: 400.ms)
-                        .slideY(begin: 0.3, end: 0),
-              ),
+              PrimaryTextField(
+                label: 'Full Name',
+                hint: 'John Doe',
+                controller: controller.fullNameController,
+                textInputAction: TextInputAction.next,
+                prefixIcon: Icons.person_outline,
+                validator: ValidationUtils.validateName,
+              )
+                  .animate()
+                  .fadeIn(delay: 300.ms, duration: 400.ms)
+                  .slideY(begin: 0.3, end: 0),
 
               const SizedBox(height: 16),
 
               // Email field
-              Obx(
-                () =>
-                    PrimaryTextField(
-                          label: 'Email',
-                          hint: 'you@example.com',
-                          controller: TextEditingController(
-                            text: controller.emailController.value,
-                          ),
-                          keyboardType: TextInputType.emailAddress,
-                          textInputAction: TextInputAction.next,
-                          prefixIcon: Icons.email_outlined,
-                          validator: ValidationUtils.validateEmail,
-                          onChanged: (value) =>
-                              controller.emailController.value = value,
-                        )
-                        .animate()
-                        .fadeIn(delay: 400.ms, duration: 400.ms)
-                        .slideY(begin: 0.3, end: 0),
-              ),
+              PrimaryTextField(
+                label: 'Email',
+                hint: 'you@example.com',
+                controller: controller.emailController,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                prefixIcon: Icons.email_outlined,
+                validator: ValidationUtils.validateEmail,
+              )
+                  .animate()
+                  .fadeIn(delay: 400.ms, duration: 400.ms)
+                  .slideY(begin: 0.3, end: 0),
 
               const SizedBox(height: 16),
 
               // Phone field (optional)
-              Obx(
-                () =>
-                    PrimaryTextField(
-                          label: 'Phone (Optional)',
-                          hint: '+1 555-0123',
-                          controller: TextEditingController(
-                            text: controller.phoneController.value,
-                          ),
-                          keyboardType: TextInputType.phone,
-                          textInputAction: TextInputAction.next,
-                          prefixIcon: Icons.phone_outlined,
-                          validator: ValidationUtils.validatePhone,
-                          onChanged: (value) =>
-                              controller.phoneController.value = value,
-                        )
-                        .animate()
-                        .fadeIn(delay: 500.ms, duration: 400.ms)
-                        .slideY(begin: 0.3, end: 0),
-              ),
+              PrimaryTextField(
+                label: 'Phone (Optional)',
+                hint: '+1 555-0123',
+                controller: controller.phoneController,
+                keyboardType: TextInputType.phone,
+                textInputAction: TextInputAction.next,
+                prefixIcon: Icons.phone_outlined,
+                validator: ValidationUtils.validatePhone,
+              )
+                  .animate()
+                  .fadeIn(delay: 500.ms, duration: 400.ms)
+                  .slideY(begin: 0.3, end: 0),
 
               const SizedBox(height: 16),
 
               // Password field
-              Obx(
-                () =>
-                    PrimaryTextField(
-                          label: 'Password',
-                          hint: 'At least 8 characters',
-                          controller: TextEditingController(
-                            text: controller.passwordController.value,
-                          ),
-                          obscureText: true,
-                          textInputAction: TextInputAction.next,
-                          prefixIcon: Icons.lock_outline,
-                          validator: ValidationUtils.validatePassword,
-                          onChanged: (value) =>
-                              controller.passwordController.value = value,
-                        )
-                        .animate()
-                        .fadeIn(delay: 600.ms, duration: 400.ms)
-                        .slideY(begin: 0.3, end: 0),
-              ),
+              PrimaryTextField(
+                label: 'Password',
+                hint: 'At least 8 characters',
+                controller: controller.passwordController,
+                obscureText: true,
+                textInputAction: TextInputAction.next,
+                prefixIcon: Icons.lock_outline,
+                validator: ValidationUtils.validatePassword,
+              )
+                  .animate()
+                  .fadeIn(delay: 600.ms, duration: 400.ms)
+                  .slideY(begin: 0.3, end: 0),
 
               const SizedBox(height: 16),
 
               // Confirm password field
-              Obx(
-                () =>
-                    PrimaryTextField(
-                          label: 'Confirm Password',
-                          hint: 'Confirm your password',
-                          controller: TextEditingController(
-                            text:
-                                controller.confirmPasswordController.value,
-                          ),
-                          obscureText: true,
-                          textInputAction: TextInputAction.done,
-                          prefixIcon: Icons.lock_outline,
-                          validator: (value) =>
-                              ValidationUtils.validateConfirmPassword(
-                                value,
-                                controller.passwordController.value,
-                              ),
-                          onChanged: (value) =>
-                              controller.confirmPasswordController.value =
-                                  value,
-                          onSubmitted: (_) => controller.register(),
-                        )
-                        .animate()
-                        .fadeIn(delay: 700.ms, duration: 400.ms)
-                        .slideY(begin: 0.3, end: 0),
-              ),
+              PrimaryTextField(
+                label: 'Confirm Password',
+                hint: 'Confirm your password',
+                controller: controller.confirmPasswordController,
+                obscureText: true,
+                textInputAction: TextInputAction.done,
+                prefixIcon: Icons.lock_outline,
+                validator: (value) => ValidationUtils.validateConfirmPassword(
+                  value,
+                  controller.passwordController.text,
+                ),
+                onSubmitted: (_) => controller.register(),
+              )
+                  .animate()
+                  .fadeIn(delay: 700.ms, duration: 400.ms)
+                  .slideY(begin: 0.3, end: 0),
 
               const SizedBox(height: 24),
 
@@ -223,18 +184,16 @@ class RegisterScreen extends GetView<AuthController> {
 
               // Register button
               Obx(
-                () =>
-                    PrimaryButton(
-                          label: 'Create Account',
-                          onPressed: controller.canRegister
-                              ? controller.register
-                              : null,
-                          isLoading: controller.isLoading.value,
-                          isFullWidth: true,
-                        )
-                        .animate()
-                        .fadeIn(delay: 800.ms, duration: 400.ms)
-                        .slideY(begin: 0.3, end: 0),
+                () => PrimaryButton(
+                  label: 'Create Account',
+                  onPressed:
+                      controller.canRegister.value ? controller.register : null,
+                  isLoading: controller.isLoading.value,
+                  isFullWidth: true,
+                )
+                    .animate()
+                    .fadeIn(delay: 800.ms, duration: 400.ms)
+                    .slideY(begin: 0.3, end: 0),
               ),
 
               const SizedBox(height: 32),

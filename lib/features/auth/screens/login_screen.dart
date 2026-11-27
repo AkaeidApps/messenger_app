@@ -27,27 +27,26 @@ class LoginScreen extends GetView<AuthController> {
               // Back button
               Align(
                 alignment: Alignment.centerLeft,
-                child:
-                    IconButtonWidget(
-                          icon: Icons.arrow_back_ios_new,
-                          onPressed: () => Get.back(),
-                          size: 24,
-                        )
-                        .animate()
-                        .fadeIn(duration: 300.ms)
-                        .slideX(begin: -0.2, end: 0),
+                child: IconButtonWidget(
+                  icon: Icons.arrow_back_ios_new,
+                  onPressed: () => Get.back(),
+                  size: 24,
+                )
+                    .animate()
+                    .fadeIn(duration: 300.ms)
+                    .slideX(begin: -0.2, end: 0),
               ),
 
               const SizedBox(height: 20),
 
               // Title
               Text(
-                    'Welcome Back',
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: theme.colorScheme.onSurface,
-                    ),
-                  )
+                'Welcome Back',
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: theme.colorScheme.onSurface,
+                ),
+              )
                   .animate()
                   .fadeIn(delay: 100.ms, duration: 400.ms)
                   .slideY(begin: 0.3, end: 0),
@@ -56,11 +55,11 @@ class LoginScreen extends GetView<AuthController> {
 
               // Subtitle
               Text(
-                    'Sign in to continue to VibeChat',
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  )
+                'Sign in to continue to VibeChat',
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              )
                   .animate()
                   .fadeIn(delay: 200.ms, duration: 400.ms)
                   .slideY(begin: 0.3, end: 0),
@@ -68,49 +67,35 @@ class LoginScreen extends GetView<AuthController> {
               const SizedBox(height: 40),
 
               // Email field
-              Obx(
-                () =>
-                    PrimaryTextField(
-                          label: 'Email',
-                          hint: 'you@example.com',
-                          controller: TextEditingController(
-                            text: controller.emailController.value,
-                          ),
-                          keyboardType: TextInputType.emailAddress,
-                          textInputAction: TextInputAction.next,
-                          prefixIcon: Icons.email_outlined,
-                          validator: ValidationUtils.validateEmail,
-                          onChanged: (value) =>
-                              controller.emailController.value = value,
-                        )
-                        .animate()
-                        .fadeIn(delay: 300.ms, duration: 400.ms)
-                        .slideY(begin: 0.3, end: 0),
-              ),
+              PrimaryTextField(
+                label: 'Email',
+                hint: 'you@example.com',
+                controller: controller.emailController,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                prefixIcon: Icons.email_outlined,
+                validator: ValidationUtils.validateEmail,
+              )
+                  .animate()
+                  .fadeIn(delay: 300.ms, duration: 400.ms)
+                  .slideY(begin: 0.3, end: 0),
 
               const SizedBox(height: 16),
 
               // Password field
-              Obx(
-                () =>
-                    PrimaryTextField(
-                          label: 'Password',
-                          hint: 'Enter your password',
-                          controller: TextEditingController(
-                            text: controller.passwordController.value,
-                          ),
-                          obscureText: true,
-                          textInputAction: TextInputAction.done,
-                          prefixIcon: Icons.lock_outline,
-                          validator: ValidationUtils.validatePassword,
-                          onChanged: (value) =>
-                              controller.passwordController.value = value,
-                          onSubmitted: (_) => controller.login(),
-                        )
-                        .animate()
-                        .fadeIn(delay: 400.ms, duration: 400.ms)
-                        .slideY(begin: 0.3, end: 0),
-              ),
+              PrimaryTextField(
+                label: 'Password',
+                hint: 'Enter your password',
+                controller: controller.passwordController,
+                obscureText: true,
+                textInputAction: TextInputAction.done,
+                prefixIcon: Icons.lock_outline,
+                validator: ValidationUtils.validatePassword,
+                onSubmitted: (_) => controller.login(),
+              )
+                  .animate()
+                  .fadeIn(delay: 400.ms, duration: 400.ms)
+                  .slideY(begin: 0.3, end: 0),
 
               const SizedBox(height: 8),
 
@@ -118,9 +103,7 @@ class LoginScreen extends GetView<AuthController> {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () {
-                    // TODO: Navigate to forgot password
-                  },
+                  onPressed: controller.resetPassword,
                   child: Text(
                     'Forgot Password?',
                     style: theme.textTheme.labelLarge?.copyWith(
@@ -168,18 +151,15 @@ class LoginScreen extends GetView<AuthController> {
 
               // Login button
               Obx(
-                () =>
-                    PrimaryButton(
-                          label: 'Sign In',
-                          onPressed: controller.canLogin
-                              ? controller.login
-                              : null,
-                          isLoading: controller.isLoading.value,
-                          isFullWidth: true,
-                        )
-                        .animate()
-                        .fadeIn(delay: 500.ms, duration: 400.ms)
-                        .slideY(begin: 0.3, end: 0),
+                () => PrimaryButton(
+                  label: 'Sign In',
+                  onPressed: controller.canLogin.value ? controller.login : null,
+                  isLoading: controller.isLoading.value,
+                  isFullWidth: true,
+                )
+                    .animate()
+                    .fadeIn(delay: 500.ms, duration: 400.ms)
+                    .slideY(begin: 0.3, end: 0),
               ),
 
               const SizedBox(height: 32),
@@ -215,40 +195,39 @@ class LoginScreen extends GetView<AuthController> {
 
               // Social login buttons
               Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () {
-                            // TODO: Google sign in
-                          },
-                          icon: const Icon(Icons.g_mobiledata, size: 24),
-                          label: const Text('Google'),
-                          style: OutlinedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: controller.signInWithGoogle,
+                      icon: const Icon(Icons.g_mobiledata, size: 24),
+                      label: const Text('Google'),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () {
-                            // TODO: Apple sign in
-                          },
-                          icon: const Icon(Icons.apple, size: 24),
-                          label: const Text('Apple'),
-                          style: OutlinedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: controller.signInWithFacebook,
+                      icon: const Icon(Icons.facebook,
+                          size: 24, color: Color(0xFF1877F2)),
+                      label: const Text('Facebook'),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        foregroundColor: const Color(0xFF1877F2),
+                        side: const BorderSide(color: Color(0xFF1877F2)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                    ],
-                  )
+                    ),
+                  ),
+                ],
+              )
                   .animate()
                   .fadeIn(delay: 700.ms, duration: 300.ms)
                   .slideY(begin: 0.3, end: 0),

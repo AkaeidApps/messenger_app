@@ -5,13 +5,18 @@ import 'package:vibe_chat/app/routes/app_routes.dart';
 import 'package:vibe_chat/app/theme/app_theme.dart';
 import 'package:vibe_chat/app/theme/theme_controller.dart';
 import 'package:vibe_chat/core/services/storage_service.dart';
+import 'package:vibe_chat/core/services/firebase_service.dart';
 import 'package:vibe_chat/core/services/core_services_binding.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize core services
+  // Initialize core storage service
   await Get.putAsync(() => StorageService().init());
+
+  // Initialize Firebase service
+  final firebaseService = Get.put(FirebaseService(), permanent: true);
+  await firebaseService.init();
 
   runApp(const VibeChatApp());
 }

@@ -1,3 +1,5 @@
+import 'package:firebase_auth/firebase_auth.dart';
+
 class UserModel {
   final String id;
   final String name;
@@ -74,6 +76,33 @@ class UserModel {
       isOnline: isOnline ?? this.isOnline,
       lastSeen: lastSeen ?? this.lastSeen,
       createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  static UserModel get empty => UserModel(
+        id: '',
+        name: '',
+        email: '',
+        phone: '',
+        avatar: '',
+        bio: '',
+        isOnline: false,
+        createdAt: DateTime.now(),
+      );
+
+  factory UserModel.fromFirebaseUser(User user) {
+    return UserModel(
+      id: user.uid,
+      name: user.displayName ?? '',
+      email: user.email ?? '',
+      phone: user.phoneNumber ?? '',
+      avatar: user.photoURL ?? '',
+      bio: '',
+      isOnline: true,
+      lastSeen: null,
+      createdAt: user.metadata.creationTime != null
+          ? user.metadata.creationTime!
+          : DateTime.now(),
     );
   }
 }

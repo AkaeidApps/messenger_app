@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import 'package:vibe_chat/features/chats/controllers/chats_controller.dart';
+import 'package:vibe_chat/features/chats/controllers/message_controller.dart';
 
 class ChatsBinding extends Bindings {
   ChatsBinding();
@@ -8,5 +9,6 @@ class ChatsBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<ChatsController>(() => ChatsController());
+    Get.lazyPut<MessageController>(() => MessageController());
   }
 }
