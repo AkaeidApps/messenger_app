@@ -17,20 +17,30 @@ class FirebaseService extends GetxService {
   FirebaseStorage get storage => FirebaseStorage.instance;
   FirebaseMessaging get messaging => FirebaseMessaging.instance;
 
-  User? get currentUser => auth.currentUser;
+  User? get currentUser {
+    try {
+      return auth.currentUser;
+    } catch (_) {
+      return null;
+    }
+  }
 
   Stream<User?> get authStateChanges => auth.authStateChanges();
 
   bool get isLoggedIn => currentUser != null;
 
   Future<FirebaseService> init() async {
+    _initInternal();
+    return this;
+  }
+
+  Future<void> _initInternal() async {
     try {
       await Firebase.initializeApp();
       await _setupMessaging();
     } catch (e) {
       debugPrint('Firebase initialization notice: $e');
     }
-    return this;
   }
 
   Future<void> _setupMessaging() async {
@@ -40,7 +50,10 @@ class FirebaseService extends GetxService {
         badge: true,
         sound: true,
       );
-      final token = await messaging.getToken();
+      final token = await messaging.getToken().timeout(
+            const Duration(seconds: 3),
+            onTimeout: () => null,
+          );
       if (token != null && currentUser != null) {
         await _saveFcmToken(token);
       }
@@ -56,10 +69,12 @@ class FirebaseService extends GetxService {
 
   Future<void> _saveFcmToken(String token) async {
     if (currentUser == null) return;
-    await firestore
-        .collection('users')
-        .doc(currentUser!.uid)
-        .update({'fcmToken': FieldValue.arrayUnion([token])});
+    try {
+      await firestore
+          .collection('users')
+          .doc(currentUser!.uid)
+          .update({'fcmToken': FieldValue.arrayUnion([token])});
+    } catch (_) {}
   }
 
   Future<void> signOut() async {

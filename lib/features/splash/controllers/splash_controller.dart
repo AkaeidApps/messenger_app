@@ -7,8 +7,8 @@ import 'package:vibe_chat/core/services/storage_service.dart';
 
 class SplashController extends GetxController {
   @override
-  void onInit() {
-    super.onInit();
+  void onReady() {
+    super.onReady();
     _navigateAfterDelay();
   }
 

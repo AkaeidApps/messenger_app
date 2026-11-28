@@ -33,7 +33,7 @@ class SplashScreen extends GetView<SplashController> {
                       ),
                     ],
                   ),
-                  child: Center(
+                  child: const Center(
                     child: Icon(
                       Icons.chat_bubble_outline_rounded,
                       size: 60,
@@ -82,18 +82,15 @@ class SplashScreen extends GetView<SplashController> {
 
             // Loading indicator
             SizedBox(
-                  width: 40,
-                  height: 40,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 3,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      theme.colorScheme.primary,
-                    ),
-                  ),
-                )
-                .animate()
-                .fadeIn(delay: 800.ms, duration: 400.ms)
-                .rotate(duration: 2000.ms),
+              width: 40,
+              height: 40,
+              child: CircularProgressIndicator(
+                strokeWidth: 3,
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  theme.colorScheme.primary,
+                ),
+              ),
+            ).animate().fadeIn(delay: 800.ms, duration: 400.ms),
 
             const SizedBox(height: 16),
 
