@@ -1,13 +1,14 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class StorageService {
+class StorageService extends GetxService {
   static StorageService get instance => Get.find<StorageService>();
 
   late SharedPreferences _prefs;
 
-  Future<void> init() async {
+  Future<StorageService> init() async {
     _prefs = await SharedPreferences.getInstance();
+    return this;
   }
 
   Future<bool> setBool(String key, bool value) async {

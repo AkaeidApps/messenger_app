@@ -6,8 +6,6 @@ import 'package:vibe_chat/core/constants/storage_keys.dart';
 import 'package:vibe_chat/core/services/storage_service.dart';
 
 class OnboardingController extends GetxController {
-  final StorageService _storage = Get.find<StorageService>();
-
   final RxInt currentPage = 0.obs;
   final RxBool isLastPage = false.obs;
   final pageController = PageController();
@@ -52,7 +50,11 @@ class OnboardingController extends GetxController {
   }
 
   Future<void> _completeOnboarding() async {
-    await _storage.setBool(StorageKeys.isFirstLaunch, false);
+    try {
+      if (Get.isRegistered<StorageService>()) {
+        await Get.find<StorageService>().setBool(StorageKeys.isFirstLaunch, false);
+      }
+    } catch (_) {}
     Get.offAllNamed(RouteNames.login);
   }
 

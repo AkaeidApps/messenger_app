@@ -18,6 +18,9 @@ void main() async {
   final firebaseService = Get.put(FirebaseService(), permanent: true);
   await firebaseService.init();
 
+  // Initialize Theme controller
+  Get.put(ThemeController(), permanent: true);
+
   runApp(const VibeChatApp());
 }
 
@@ -52,16 +55,14 @@ class VibeChatApp extends StatelessWidget {
 
       // Builder for global configurations
       builder: (context, child) {
-        // Initialize theme controller
-        Get.put(ThemeController(), permanent: true);
-
+        if (child == null) return const SizedBox.shrink();
         return MediaQuery(
           data: MediaQuery.of(context).copyWith(
             textScaler: TextScaler.linear(
               MediaQuery.of(context).textScaler.scale(1.0).clamp(0.8, 1.3),
             ),
           ),
-          child: child!,
+          child: child,
         );
       },
     );
